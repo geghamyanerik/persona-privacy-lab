@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Persona Privacy Research Lab</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <a class="brand" href="/">◉ Persona Lab</a>
+      <div class="nav-links">
+        <a href="#experiment">Experiment</a>
+        <a href="#results">Results</a>
+        <a href="/docs" target="_blank">API Docs ↗</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">LOCAL • SYNTHETIC • SAFE</p>
+        <h1>Study persona diversity without touching real accounts.</h1>
+        <p class="lead">Analyze fictional browsing activity, generate unrelated safe topics, simulate a research plan, and measure how the category distribution changes.</p>
+        <div class="badges"><span>FastAPI</span><span>LangGraph</span><span>SQLite</span><span>Ollama optional</span></div>
+      </div>
+      <div class="flow-card">
+        <div><b>01</b><span>Synthetic history</span></div>
+        <div><b>02</b><span>Interest analysis</span></div>
+        <div><b>03</b><span>Safe topic plan</span></div>
+        <div><b>04</b><span>Diversity metrics</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="notice">
+      <strong>Research boundary</strong>
+      <span>This application only simulates actions. It never opens websites, logs in, clicks, watches videos, or messages external AI services.</span>
+    </section>
+
+    <section id="experiment" class="panel form-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEW RUN</p><h2>Configure an experiment</h2></div>
+        <button id="loadExample" class="ghost" type="button">Load example</button>
+      </div>
+      <form id="experimentForm">
+        <div class="field wide">
+          <label for="name">Experiment name</label>
+          <input id="name" value="AI learner persona experiment" maxlength="100" required>
+        </div>
+        <div class="field wide">
+          <label for="history">Synthetic browsing history <small>one item per line</small></label>
+          <textarea id="history" rows="8" required>Learn Python FastAPI basics
+Build a REST API with SQLite
+What is LangGraph state and nodes
+Run a local model with Ollama
+Read about RAG and vector databases
+Practice SQL SELECT queries</textarea>
+        </div>
+        <div class="field">
+          <label for="provider">Analysis provider</label>
+          <select id="provider"><option value="mock">Deterministic simulator</option><option value="ollama">Local Ollama</option></select>
+        </div>
+        <div class="field">
+          <label for="model">Ollama model</label>
+          <input id="model" value="qwen2.5:3b">
+        </div>
+        <div class="field">
+          <label for="topicCount">Noise topics</label>
+          <input id="topicCount" type="number" min="2" max="8" value="5">
+        </div>
+        <div class="field">
+          <label for="days">Simulation days</label>
+          <input id="days" type="number" min="1" max="30" value="7">
+        </div>
+        <div class="field">
+          <label for="actions">Actions per day</label>
+          <input id="actions" type="number" min="3" max="12" value="7">
+        </div>
+        <div class="field check-field">
+          <label class="check-label"><input id="runLocalModel" type="checkbox"> Ask the local Ollama model</label>
+          <small>Generated questions stay on this computer.</small>
+        </div>
+        <div class="field">
+          <label for="sampleLimit">Questions sent to Ollama</label>
+          <input id="sampleLimit" type="number" min="1" max="10" value="5">
+        </div>
+        <div class="field action-field">
+          <button id="runButton" class="primary" type="submit">Run research workflow</button>
+        </div>
+      </form>
+      <p id="formMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="section-heading result-heading">
+        <div><p class="eyebrow">LATEST RESULT</p><h2 id="resultTitle">Experiment results</h2></div>
+        <span id="providerBadge" class="status-badge"></span>
+      </div>
+      <div class="metrics">
+        <article><span>Before diversity</span><strong id="beforeScore">—</strong><div class="meter"><i id="beforeBar"></i></div></article>
+        <article><span>After simulation</span><strong id="afterScore">—</strong><div class="meter green"><i id="afterBar"></i></div></article>
+        <article><span>Diversity gain</span><strong id="gainScore">—</strong><p>Normalized Shannon entropy</p></article>
+        <article><span>Simulated actions</span><strong id="actionCount">—</strong><p>No external action executed</p></article>
+      </div>
+      <div class="result-grid">
+        <article class="panel"><h3>Inferred synthetic profile</h3><p id="profileSummary"></p><div id="profileTags" class="tag-list"></div></article>
+        <article class="panel"><h3>Safe unrelated topics</h3><div id="topicList" class="topic-list"></div></article>
+      </div>
+      <article id="modelPanel" class="panel model-panel hidden">
+        <div class="model-heading"><div><p class="eyebrow">LOCAL OLLAMA OUTPUT</p><h3>Generated questions and model answers</h3></div><span id="modelName" class="status-badge"></span></div>
+        <div id="modelResults"></div>
+      </article>
+      <article class="panel plan-panel">
+        <div class="plan-heading">
+          <h3>Simulation plan</h3>
+          <p>For query actions, copy the question and open ChatGPT. You still choose whether to paste and send it.</p>
+        </div>
+        <div id="dailyPlan"></div>
+      </article>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><div><p class="eyebrow">SQLITE HISTORY</p><h2>Saved experiments</h2></div><button id="refreshHistory" class="ghost">Refresh</button></div>
+      <div id="historyList" class="history-list"><p class="empty">No experiments yet.</p></div>
+    </section>
+  </main>
+
+  <footer><span>Persona Privacy Research Lab</span><span>Simulation only • Built for learning</span></footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
